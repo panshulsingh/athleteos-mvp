@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AthleteOS MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <p class="eyebrow">AthleteOS</p>
+            <h1>Performance Operating System</h1>
+          </div>
+        </div>
+
+        <div class="athlete-card">
+          <div class="court-visual" aria-label="Abstract tennis performance map">
+            <span class="court-line center"></span>
+            <span class="court-line service-a"></span>
+            <span class="court-line service-b"></span>
+            <span class="court-dot dot-a"></span>
+            <span class="court-dot dot-b"></span>
+            <span class="court-dot dot-c"></span>
+          </div>
+          <p class="label">Core Promise</p>
+          <p class="promise">Better performance decisions through continuous understanding.</p>
+        </div>
+
+        <nav class="journey-nav" aria-label="AthleteOS flow">
+          <button class="nav-step active" data-step="conversation">
+            <span>01</span>
+            Conversation
+          </button>
+          <button class="nav-step" data-step="memory">
+            <span>02</span>
+            Memory
+          </button>
+          <button class="nav-step" data-step="noticed">
+            <span>03</span>
+            Noticed
+          </button>
+          <button class="nav-step" data-step="evidence">
+            <span>04</span>
+            Evidence
+          </button>
+          <button class="nav-step" data-step="pattern">
+            <span>05</span>
+            Pattern
+          </button>
+          <button class="nav-step" data-step="priority">
+            <span>06</span>
+            Priority
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-stage">
+        <section class="top-bar">
+          <div>
+            <p class="eyebrow">AI Performance Strategist</p>
+            <h2 id="stageTitle">Let's get to know each other</h2>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">Reset demo</button>
+        </section>
+
+        <section class="screen active" id="conversationScreen" data-screen="conversation">
+          <div class="phone-frame">
+            <div class="message-header">
+              <div class="avatar">A</div>
+              <div>
+                <p>AthleteOS</p>
+                <span>Understanding before guidance</span>
+              </div>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+
+            <form class="composer" id="composer">
+              <button class="icon-button" type="button" aria-label="Voice input">◉</button>
+              <input
+                id="athleteInput"
+                autocomplete="off"
+                placeholder="Tell me about yourself as an athlete..."
+              />
+              <button class="send-button" type="submit" aria-label="Send message">Send</button>
+            </form>
+          </div>
+
+          <div class="conversation-rail">
+            <p class="rail-title">MVP Flow</p>
+            <p>
+              AthleteOS begins with a conversation, extracts structured memory, then turns that
+              understanding into evidence-backed priorities.
+            </p>
+            <div class="metric-grid">
+              <div>
+                <span id="memoryCount">0</span>
+                memories
+              </div>
+              <div>
+                <span id="confidenceScore">0%</span>
+                signal
+              </div>
+            </div>
+            <button class="primary-button" id="generateButton" type="button" disabled>
+              Generate reflection
+            </button>
+          </div>
+        </section>
+
+        <section class="screen" id="memoryScreen" data-screen="memory">
+          <div class="section-intro">
+            <p class="eyebrow">Extracted Structured Memory</p>
+            <h2>The Athlete Graph</h2>
+            <p>
+              A living profile that connects who the athlete is, what they do, why they do it, and
+              how they are changing.
+            </p>
+          </div>
+          <div class="graph-grid" id="graphGrid"></div>
+          <div class="screen-actions">
+            <button class="primary-button" data-next="noticed">Today, what did you notice?</button>
+          </div>
+        </section>
+
+        <section class="screen reflection-screen" id="noticedScreen" data-screen="noticed">
+          <p class="eyebrow">Today, here's what I noticed</p>
+          <div class="observations" id="observations"></div>
+          <div class="screen-actions">
+            <button class="primary-button" data-next="evidence">Tell me more</button>
+          </div>
+        </section>
+
+        <section class="screen evidence-screen" id="evidenceScreen" data-screen="evidence">
+          <div class="section-intro narrow">
+            <p class="eyebrow">Here's what led me to that thought</p>
+            <p>
+              Over the past few conversations, I started noticing a few patterns that kept appearing.
+              None of them stood out on their own, but together they pointed me toward something I
+              think is worth exploring.
+            </p>
+          </div>
+          <div class="evidence-list" id="evidenceList"></div>
+          <p class="soft-note">This isn't proof. It's simply the pattern I keep seeing across your journey.</p>
+          <div class="screen-actions">
+            <button class="primary-button" data-next="pattern">What pattern do you see?</button>
+          </div>
+        </section>
+
+        <section class="screen pattern-screen" id="patternScreen" data-screen="pattern">
+          <p class="eyebrow">The strongest pattern I see</p>
+          <h2 id="patternTitle">Emotional recovery after momentum shifts.</h2>
+          <p id="patternCopy">
+            I don't think your biggest challenge is technical right now. I think your biggest
+            challenge is recovering emotionally after momentum changes during competition.
+          </p>
+          <div class="screen-actions">
+            <button class="primary-button" data-next="priority">What should we focus on?</button>
+          </div>
+        </section>
+
+        <section class="screen priority-screen" id="priorityScreen" data-screen="priority">
+          <div class="section-intro narrow">
+            <p class="eyebrow">If we worked on only one thing</p>
+            <h2>For the next two weeks, let's leave your technique alone.</h2>
+            <p>
+              Instead, let's become more resilient between points and after momentum shifts.
+            </p>
+          </div>
+          <ol class="priority-list" id="priorityList"></ol>
+          <p class="final-line">Everything else can wait.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
